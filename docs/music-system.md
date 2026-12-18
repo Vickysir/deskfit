@@ -5,6 +5,8 @@
 
 ## EP01 试用配乐
 
+[录音校验值、授权范围和署名核对记录](courses/EP01-review.md)
+
 《Canon in D Major》由 Johann Pachelbel 作曲，录音版本来自 Kevin MacLeod（incompetech.com），ISRC USUAN1100301。作者标注 [CC BY 4.0 国际许可](https://creativecommons.org/licenses/by/4.0/)，保留作者、来源、许可及修改说明。发布前复核目标地区和署名展示。
 
 - [作者曲目及许可页](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100301) · [原始 MP3](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20Major.mp3)
@@ -12,7 +14,7 @@
 - src/assets/canon.m4a 取原曲 00:36 至 01:36，线性淡入 1 秒、淡出 3 秒，转为 44.1 kHz 双声道 AAC。训练开始后按有效时间播放，默认音量 35%。点击曲名开关音乐，音量滑块只作用于配乐。
 
 优先级：安全 > 节奏适配 > 耳熟能详 > 表现力。先确定合理动作周期，再映射音乐拍、小节、乐句；用户不选 BPM。
-候选：帕赫贝尔卡农（EP01首选，待定）、萨蒂裸体舞曲、巴赫C大调前奏曲、贝多芬致爱丽丝/欢乐颂、莫扎特土耳其进行曲/小星星变奏曲、德彪西月光、维瓦尔第四季春、舒曼梦幻曲。
+候选：帕赫贝尔卡农（EP01 已试用）、萨蒂裸体舞曲、巴赫C大调前奏曲、贝多芬致爱丽丝/欢乐颂、莫扎特土耳其进行曲/小星星变奏曲、德彪西月光、维瓦尔第四季春、舒曼梦幻曲。
 V1 优先使用 HTML Audio 播放音源，按需使用 Web Audio API 调度提示与控制音量。音频模块接收 Training Engine 的状态、有效训练时间和课程提示配置。音频播放位置与音频时钟只用于同步和调度，训练阶段切换及完成判定由引擎负责。未来节奏型课程再评估 Tone.js，音频实现细节留在模块内部。
 
 采用自编公版乐谱或已核验授权音源。原曲公版不等于现代录音、编曲、MIDI 公版；保存来源、许可、地区与署名。未核验素材不得发布。

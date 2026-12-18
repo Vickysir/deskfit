@@ -14,7 +14,7 @@ M4 试用版已接入三阶段 SVG 插画、系统语音、提示音和完成反
 
 [GitHub Pages 测试版](https://vickysir.github.io/deskfit/) · [开发计划](docs/ROADMAP.md) · [进度日志与真机验收](docs/progress.md)
 
-源码、文档和依赖锁文件保存在 main。测试站点使用 gh-pages 分支根目录的独立构建。Vercel Hobby 为后续个人非商业正式环境候选。
+日常开发使用 main，正式版本使用 release。手动推送测试标签或正式标签分别发布到 GitHub Pages 和 Vercel。首次启用步骤见[发布与回退流程](docs/release.md)。
 
 ## 本地开发
 
@@ -29,6 +29,7 @@ npm run dev
 
 | 命令 | 用途 |
 | --- | --- |
+| `npm run check` | 依次运行 Lint、格式检查、测试、类型检查和生产构建 |
 | `npm run typecheck` | 检查应用和构建配置的类型 |
 | `npm run lint` | 检查代码和 React Hooks 规则 |
 | `npm test` | 运行 Vitest 测试 |
