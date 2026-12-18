@@ -1,0 +1,30 @@
+@theme {
+  --color-background: #10141c;
+  --color-surface: #1c222d;
+  --color-brand: #c8f65b;
+  --color-primary: #e9edf2;
+  --color-secondary: #aeb7bf;
+  --color-border: #303641;
+  --color-eye: #65dbce;
+  --color-eye-surface: #1d302d;
+  --color-neck: #a6c9ff;
+  --color-back: #f5c489;
+  --color-body: #c3aef5;
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', Arial,
+    sans-serif;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.25;
+  --text-title: 1.25rem;
+  --text-body: 1rem;
+  --text-support: 0.875rem;
+  --text-caption: 0.8125rem;
+
+  --spacing: 0.25rem;
+  --container-page: 48rem;
+  --radius-card: 0.75rem;
+  --radius-feature: 1rem;
+  --radius-panel: 1.25rem;
+  --radius-pill: 9999px;
+}
