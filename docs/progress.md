@@ -49,4 +49,6 @@
 
 ### 发布流程调整
 
-采用 [双分支、双环境标签发布](release.md)。main 的测试标签发布到 GitHub Pages，release 的正式标签发布到 Vercel。保留旧 gh-pages 部署历史。工作流当前为本地配置，远程启用、Pages 来源切换、production 环境密钥及首次标签验收待完成。
+采用 [双分支、双环境标签发布](release.md)。main 的测试标签发布到 GitHub Pages，release 的正式标签发布到 Vercel。已创建 release 分支、启用远程工作流并将 Pages 来源切换到 GitHub Actions，保留旧 gh-pages 部署历史。production 环境仅允许 prod-v* 标签，Vercel 项目关联与密钥待配置。
+
+首个测试候选 test-v1.0.0-rc.1 将浏览器标签页图标与 PWA 的 DESKFIT. 文字图标统一。发布结果见 [GitHub Actions](https://github.com/Vickysir/deskfit/actions/workflows/release.yml)。
