@@ -64,8 +64,8 @@ export function EyeRestCard() {
         <p>{eyeRest.instructions}</p>
         <p>{eyeRest.safety}</p>
         <p className="text-support text-secondary">
-          请打开声音，1 声眨眼、2 声远眺、3 声闭眼、4
-          声结束。若听不到提示，请暂停并安排其他可靠提醒。
+          请关闭手机静音模式，调高媒体音量，确保能听清提示。1 声眨眼、2
+          声远眺、3 声闭眼、4 声结束。若听不到提示，请暂停并安排其他可靠提醒。
         </p>
         <form method="dialog">
           <button

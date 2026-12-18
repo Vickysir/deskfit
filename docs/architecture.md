@@ -23,6 +23,8 @@ src/animations/EyeScene.tsx 按阶段配置与有效毫秒数绘制 SVG。通过
 
 ## 模块职责
 
+生产构建通过 vite.config.ts 为 sw.js 注入本次资源列表和内容摘要。Service Worker 按站点路径及版本隔离缓存，只处理应用入口和清单内资源。新版等待旧页面全部关闭后激活，再清理本路径旧缓存。训练记录和快照仍由 localStorage 管理。
+
 - src/pages 按需增加首页、播放器、完成页。课程说明可在首页弹层实现。
 - src/exercises 保存课程配置。src/engine/training 是训练时间与状态的唯一事实来源，src/engine/timeline 仅负责引擎内部时间计算。
 - src/stores 使用 Zustand 共享业务状态及引擎快照。所有训练状态转换由引擎执行。
