@@ -49,6 +49,24 @@
 
 ### 发布流程调整
 
-采用 [双分支、双环境标签发布](release.md)。main 的测试标签发布到 GitHub Pages，release 的正式标签发布到 Vercel。已创建 release 分支、启用远程工作流并将 Pages 来源切换到 GitHub Actions，保留旧 gh-pages 部署历史。production 环境仅允许 prod-v* 标签，Vercel 项目关联与密钥待配置。
+采用 [双分支、双环境标签发布](release.md)。main 的测试标签发布到 GitHub Pages，release 的正式标签发布到 Vercel。已创建 release 分支、启用远程工作流并将 Pages 来源切换到 GitHub Actions，保留旧 gh-pages 部署历史。production 环境仅允许 prod-v* 标签。
 
-首个测试候选 test-v1.0.0-rc.1 将浏览器标签页图标与 PWA 的 DESKFIT. 文字图标统一。发布结果见 [GitHub Actions](https://github.com/Vickysir/deskfit/actions/workflows/release.yml)。
+首个测试候选 test-v1.0.0-rc.1 将浏览器标签页图标与 PWA 的 DESKFIT. 文字图标统一。[首次标签发布](https://github.com/Vickysir/deskfit/actions/runs/50321612455)通过，正式任务已跳过，线上离线图标与原图一致。
+
+### Vercel 正式环境准备
+
+已创建并关联 vickysirs-projects/deskfit（Hobby），使用 Node.js 24、Vite、npm ci、npm run check 和 dist，未连接 Git 自动发布。已核对 GitHub production 环境中的 VERCEL_ORG_ID、VERCEL_PROJECT_ID、VERCEL_TOKEN，名称与发布工作流一致。令牌实际部署权限尚未验证。首次正式发布仍待验收。
+
+### 2026-12-19 生产部署尝试（UTC）
+
+经项目负责人确认推送生产标签。[prod-v1.0.0](https://github.com/Vickysir/deskfit/actions/runs/50431672186)（ff981e6）通过 GitHub 检查，Vercel 构建阶段的 Prettier 检查因平台生成文件及 vercel.json 报错。8a9ca31 仅调整 vercel.json，GitHub 保留完整 npm run check，Vercel 执行 npm run build（类型检查与 Vite 构建）。
+
+[test-v1.0.1-rc.1](https://github.com/Vickysir/deskfit/actions/runs/50431932599)（8a9ca31）通过。Chrome 手机视口访问 Pages 返回 200，标签图标与 PWA icon-192.png 一致，断网刷新后可进入自然眨眼。未做本轮真机复测。
+
+[prod-v1.0.1](https://github.com/Vickysir/deskfit/actions/runs/50432247899)（8a9ca31）验证通过，Vercel 以 TEAM_ACCESS_REQUIRED 拦截部署，重试仍被拦截（dpl_9ow2VzeBG4xFAHTPoVVXr1wrCaFP）。需核对团队所有者的 GitHub 登录关联和提交邮箱，修复后重跑失败任务。暂无成功生产版本，无回退。正式域名、已安装 PWA、音频及计次待复测。专业安全审核和音乐版权与署名终审仍待完成。
+
+### 2026-12-19 首次生产部署成功（UTC）
+
+负责人确认已关联 GitHub 后，重跑 [prod-v1.0.1 失败任务](https://github.com/Vickysir/deskfit/actions/runs/50432247899)成功，未改动标签。[正式站点](https://deskfit-jet.vercel.app/) 对应提交 8a9ca313b8077746146923cf5e215cb00c92b9fa，与 test-v1.0.1-rc.1 一致。[Vercel 部署](https://vercel.com/vickysirs-projects/deskfit/LjpxLZVQowqNgA5LGAX8smmRCRuD) dpl_LjpxLZVQowqNgA5LGAX8smmRCRuD 状态 READY，首次成功，无上一生产部署。
+
+Chrome 访问返回 200，已查看 390×844 与 1440×900 首页截图，浏览器图标与 PWA icon-192.png 逐字节一致。新会话断网刷新后完成 EP01 全程 60 秒，完成页及再次刷新后均显示今日 1 次、今日与累计各 1 分钟。手机真机音频及已安装 PWA 仍待复测，课程科学性与安全专业审核、音乐版权与署名终审待完成。

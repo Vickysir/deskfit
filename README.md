@@ -4,19 +4,34 @@
 
 Science · Classics · Delight
 
-面向久坐办公人群的响应式 H5 微运动工具。V1 仅开放60秒眼部休息，其他课程预告。无账号、后端、设置或底部导航。
+[打开 DeskFit](https://deskfit-jet.vercel.app/) · [开发计划](docs/ROADMAP.md) · [进度与验收记录](docs/progress.md)
 
-M4 试用版已接入三阶段 SVG 插画、系统语音、提示音和完成反馈。点击“开始训练”查看说明，再点击“开始准备”试用 3 秒准备和 60 秒训练。点击曲名可开关配乐，刷新后需主动继续。课程仍待专业审核。开发前阅读 [AGENTS.md](AGENTS.md) 和 [项目路线图](docs/ROADMAP.md) 等项目文档。
+DeskFit 是为久坐办公人群设计的微运动网页应用。当前开放 EP01「眼部休息」，其他课程暂为预告。无需注册，训练记录只保存在当前浏览器中。
+
+## 开始训练
+
+1. 关闭手机静音模式，打开媒体音量。点击「开始训练」查看动作说明。
+2. 点击「开始准备」，跟随 3 秒倒计时进入 60 秒训练。语音、提示音和动画会依次引导你自然眨眼、远眺和轻闭双眼。
+3. 训练中可点击曲名开关配乐。刷新页面后需手动继续。完成后可查看今日训练次数和时长。
+
+支持添加到主屏幕。首次联网打开并完成缓存后，可离线训练。测试环境和正式环境的训练记录互相独立。
 
 配乐《Canon in D Major》由 Kevin MacLeod（incompetech.com）提供，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，已节选、淡入淡出并转码。详见[音源及修改记录](docs/music-system.md)。
 
-## 测试与迭代
+## 版本与发布
 
-[GitHub Pages 测试版](https://vickysir.github.io/deskfit/) · [开发计划](docs/ROADMAP.md) · [进度日志与真机验收](docs/progress.md)
+| 环境 | 分支 | 当前部署标签 |
+| --- | --- | --- |
+| [正式环境 · Vercel](https://deskfit-jet.vercel.app/) | `release` | [prod-v1.0.1](https://github.com/Vickysir/deskfit/actions/runs/50432247899) |
+| [测试环境 · GitHub Pages](https://vickysir.github.io/deskfit/) | `main` | [test-v1.0.1-rc.1](https://github.com/Vickysir/deskfit/actions/runs/50431932599) |
 
-日常开发使用 main，正式版本使用 release。手动推送测试标签或正式标签分别发布到 GitHub Pages 和 Vercel。首次启用步骤见[发布与回退流程](docs/release.md)。
+日常开发在 `main` 进行。测试通过后，将 `release` 快进到已验收的提交。只有手动推送新的环境标签才会触发部署，普通分支推送不会发布。详见[发布与回退流程](docs/release.md)。
+
+正式环境已在 Chrome 验证离线训练和计次保存。手机音频及已安装的 PWA 仍待真机复测。课程科学性与安全性专业审核、音乐版权及署名终审尚未完成，详见 [EP01 审核记录](docs/courses/EP01-review.md)。
 
 ## 本地开发
+
+开发前请阅读 [AGENTS.md](AGENTS.md) 和[项目路线图](docs/ROADMAP.md)。
 
 推荐 Node.js 24 和 npm 11。工程使用 React 19、TypeScript 5.9 严格模式、Vite 7 和 Tailwind CSS 4。首次运行时在仓库根目录执行
 
