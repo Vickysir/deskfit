@@ -37,11 +37,35 @@ export function MusicControls({ course }: { course: Course }) {
               changeMusic({ volume: event.currentTarget.valueAsNumber / 100 })
             }
             aria-label="音乐音量"
-            className="h-11 w-1/3 max-w-40 accent-eye disabled:opacity-40"
+            className={
+              'h-11 w-1/3 max-w-40 accent-eye disabled:opacity-40 ' +
+              (course.id === 'EP03' ? 'max-[360px]:w-1/4' : '')
+            }
           />
         </div>
       )}
-      {course.id === 'EP02' ? (
+      {course.id === 'EP03' ? (
+        <p className="text-caption text-secondary">
+          <a
+            className="underline"
+            href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=519"
+            target="_blank"
+            rel="noreferrer"
+          >
+            N. Kouremenos 编配
+          </a>{' '}
+          · DeskFit 90 BPM 改编 ·{' '}
+          <a
+            className="underline"
+            href="https://creativecommons.org/licenses/by-sa/4.0/"
+            style={{ whiteSpace: 'nowrap' }}
+            target="_blank"
+            rel="noreferrer"
+          >
+            CC BY-SA 4.0
+          </a>
+        </p>
+      ) : course.id === 'EP02' ? (
         <p className="text-caption text-secondary">
           莫扎特 K.331 ·{' '}
           <a

@@ -1,4 +1,4 @@
-import type { Course } from '../exercises/courses'
+import { activeSeconds, type Course } from '../exercises/courses'
 import { create } from 'zustand'
 import { Training } from '../engine/training'
 import { countdownTick, guide, speak, silence, unlock } from '../engine/audio'
@@ -13,6 +13,7 @@ const restored = restoreSession()
 let session = restored ? new Training(restored, restored.course) : undefined
 let timer: number | undefined
 let lastCheckpoint = -1
+let userVolume: number | undefined
 
 function view() {
   if (!session) return null
@@ -25,7 +26,10 @@ export const useTraining = create(() => ({
   audioWarning: false,
   storageWarning: false,
   musicEnabled: true,
-  volume: 0.35,
+  volume:
+    restored && 'defaultVolume' in restored.course
+      ? restored.course.defaultVolume
+      : 0.35,
   musicFailed: false,
 }))
 
@@ -46,6 +50,7 @@ function applyMusic() {
 export function changeMusic(
   settings: { volume: number } | { musicEnabled: boolean },
 ) {
+  if ('volume' in settings) userVolume = settings.volume
   useTraining.setState(settings)
   applyMusic()
 }
@@ -67,7 +72,7 @@ function update() {
       courseId: course.id,
       version: course.version,
       completedAt: new Date().toISOString(),
-      activeSeconds: course.duration,
+      activeSeconds: activeSeconds(course),
     })
     persistSession(session, true)
     storageWarning = !saved
@@ -82,6 +87,7 @@ function update() {
     if (!active) silence()
     else {
       if (
+        course.preparationCue &&
         status === 'countdown' &&
         (previous?.status !== 'countdown' ||
           previous.countdown !== session.countdown)
@@ -111,7 +117,11 @@ export function start(course: Course = session?.course ?? eyeRest) {
   session ??= new Training(undefined, course)
   if (session.course !== course) return
   if (session.active || session.status === 'completed') return
-  useTraining.setState({ audioWarning: false })
+  useTraining.setState({
+    audioWarning: false,
+    volume:
+      userVolume ?? ('defaultVolume' in course ? course.defaultVolume : 0.35),
+  })
   audio = unlock(interrupt, audioWarning)
   useTraining.setState({ musicFailed: !audio })
   const current = session
@@ -120,7 +130,7 @@ export function start(course: Course = session?.course ?? eyeRest) {
       if (current === session) useTraining.setState({ musicFailed: true })
     })
   session.start(performance.now())
-  speak(course.preparationCue, audioWarning)
+  if (course.preparationCue) speak(course.preparationCue, audioWarning)
   lastCheckpoint = -1
   update()
 }

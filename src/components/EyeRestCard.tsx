@@ -26,24 +26,22 @@ export function EyeRestCard() {
             {eyeRest.music}
           </p>
         </div>
-        <svg
-          viewBox="-50 -50 100 100"
-          aria-hidden="true"
-          className="w-[30%] max-w-25 shrink-0 text-eye"
-        >
-          <circle r="49" fill="currentColor" opacity=".06" />
-          <circle
-            r="40"
+        <div className="grid w-[30%] max-w-25 aspect-square shrink-0 place-items-center text-eye">
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            width="32"
+            height="32"
             fill="none"
             stroke="currentColor"
-            strokeOpacity=".25"
-            strokeDasharray="3 5"
-          />
-          <path d="M-44 0Q0-43 44 0Q0 43-44 0" fill="#bce9df" />
-          <circle r="21" fill="#429c92" />
-          <circle r="12" fill="#152d2b" />
-          <circle cx="7" cy="-8" r="5" fill="white" />
-        </svg>
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M2 12Q12 -2 22 12Q12 26 2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </div>
       </div>
       <button
         type="button"

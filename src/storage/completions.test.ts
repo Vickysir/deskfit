@@ -61,3 +61,11 @@ it('handles denied access and quota errors', () => {
   expect(readStats()).toBeNull()
   expect(recordCompletion(record)).toBe(false)
 })
+
+it('counts EP03 once and excludes its musical coda', () => {
+  const ep03 = { ...record, courseId: 'EP03', activeSeconds: 64 }
+  expect(recordCompletion({ ...ep03, activeSeconds: 67.368 })).toBe(false)
+  recordCompletion(ep03)
+  recordCompletion(ep03)
+  expect(readStats(midnight)).toMatchObject({ count: 1, totalMinutes: 64 / 60 })
+})

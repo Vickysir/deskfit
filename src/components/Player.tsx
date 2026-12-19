@@ -1,3 +1,4 @@
+import { NeckShoulderScene } from '../animations/NeckShoulderScene'
 import { AnklePumpScene } from '../animations/AnklePumpScene'
 import { exit, pause, start, useTraining } from '../stores/training'
 import { PageContainer } from './PageContainer'
@@ -10,9 +11,11 @@ export function Player() {
   if (!player) return null
   const { course, status, stage, elapsed, active, countdown } = player
   const theme =
-    'scene' in stage
-      ? ''
-      : '[--color-eye:#c8f65b] [--color-eye-surface:#293320]'
+    'tag' in course
+      ? '[--color-eye:var(--color-neck)] [--color-eye-surface:var(--color-neck-surface)] [--color-brand:var(--color-neck)]'
+      : 'scene' in stage
+        ? ''
+        : '[--color-eye:#c8f65b] [--color-eye-surface:#293320]'
   const done = status === 'completed'
   if (done)
     return (
@@ -36,7 +39,7 @@ export function Player() {
           </svg>
           <h1 className="text-heading font-bold">训练完成</h1>
           <p className="mt-3 text-eye">
-            {course.title} · {course.duration} 秒
+            {course.title} · {Math.round(course.duration)} 秒
           </p>
           <p className="mt-4">{course.finish}</p>
         </section>
@@ -68,7 +71,9 @@ export function Player() {
   return (
     <PageContainer className={theme}>
       <header className="flex items-center justify-between">
-        <span className="text-eye">{course.label}</span>
+        <span className="text-eye">
+          {'tag' in course ? 'EP.03 · ' + course.tag : course.label}
+        </span>
         <span className="text-support text-secondary">{course.title}</span>
       </header>
       {'scene' in stage ? (
@@ -98,6 +103,13 @@ export function Player() {
             )}
           </section>
         </>
+      ) : 'flow' in stage ? (
+        <NeckShoulderScene
+          elapsed={elapsed}
+          countdown={status === 'countdown' ? countdown : 0}
+          heading={labels[status]}
+          stage={stage}
+        />
       ) : (
         <AnklePumpScene
           elapsed={elapsed}

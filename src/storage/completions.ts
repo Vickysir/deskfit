@@ -1,4 +1,4 @@
-import { courses } from '../exercises/courses'
+import { courses, activeSeconds } from '../exercises/courses'
 
 export interface Completion {
   sessionId: string
@@ -20,7 +20,7 @@ function isComplete(value: unknown): value is Completion {
       (c) =>
         record.courseId === c.id &&
         record.version === c.version &&
-        record.activeSeconds === c.duration,
+        record.activeSeconds === activeSeconds(c),
     ) &&
     typeof record.completedAt === 'string' &&
     Number.isFinite(Date.parse(record.completedAt)) &&

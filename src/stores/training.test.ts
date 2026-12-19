@@ -1,3 +1,4 @@
+import { neckShoulder } from '../exercises/neckShoulder'
 import { anklePump } from '../exercises/anklePump'
 import { expect, it, vi, afterEach, beforeEach } from 'vitest'
 import {
@@ -106,4 +107,28 @@ it('restores EP02 in the stagger, completes without audio and counts both course
   start()
   vi.advanceTimersByTime(63000)
   expect(readStats()).toMatchObject({ count: 2, totalMinutes: 140 / 60 })
+})
+
+it('keeps EP03 silent without speech, resumes the coda, and saves only movement time', () => {
+  const speak = vi.spyOn(audio, 'speak')
+  const guide = vi.spyOn(audio, 'guide')
+  const stop = observeInterruptions()
+  start(neckShoulder)
+  vi.advanceTimersByTime(68000)
+  window.dispatchEvent(new Event('pagehide'))
+  expect(restoreSession()).toMatchObject({
+    course: neckShoulder,
+    elapsed: 65000,
+  })
+  vi.advanceTimersByTime(10000)
+  expect(useTraining.getState().player?.status).toBe('interrupted')
+  start()
+  vi.advanceTimersByTime(5360)
+  expect(readStats()?.count).toBe(0)
+  vi.advanceTimersByTime(20)
+  expect(readStats()).toMatchObject({ count: 1, totalMinutes: 64 / 60 })
+  expect(restoreSession()).toBeUndefined()
+  expect(speak).not.toHaveBeenCalled()
+  expect(guide).not.toHaveBeenCalled()
+  stop()
 })
