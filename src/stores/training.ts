@@ -87,7 +87,6 @@ function update() {
     if (!active) silence()
     else {
       if (
-        course.preparationCue &&
         status === 'countdown' &&
         (previous?.status !== 'countdown' ||
           previous.countdown !== session.countdown)

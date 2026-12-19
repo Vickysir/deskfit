@@ -109,12 +109,22 @@ it('restores EP02 in the stagger, completes without audio and counts both course
   expect(readStats()).toMatchObject({ count: 2, totalMinutes: 140 / 60 })
 })
 
-it('keeps EP03 silent without speech, resumes the coda, and saves only movement time', () => {
+it('plays EP03 preparation cues, resumes the coda, and saves only movement time', () => {
   const speak = vi.spyOn(audio, 'speak')
   const guide = vi.spyOn(audio, 'guide')
   const stop = observeInterruptions()
+  const tick = vi.spyOn(audio, 'countdownTick')
   start(neckShoulder)
-  vi.advanceTimersByTime(68000)
+  for (const remaining of [3, 2, 1]) {
+    expect(useTraining.getState().player?.countdown).toBe(remaining)
+    expect(tick).toHaveBeenCalledTimes(4 - remaining)
+    vi.advanceTimersByTime(1000)
+  }
+  expect(speak).toHaveBeenCalledWith(
+    neckShoulder.preparationCue,
+    expect.any(Function),
+  )
+  vi.advanceTimersByTime(65000)
   window.dispatchEvent(new Event('pagehide'))
   expect(restoreSession()).toMatchObject({
     course: neckShoulder,
@@ -128,7 +138,8 @@ it('keeps EP03 silent without speech, resumes the coda, and saves only movement 
   vi.advanceTimersByTime(20)
   expect(readStats()).toMatchObject({ count: 1, totalMinutes: 64 / 60 })
   expect(restoreSession()).toBeUndefined()
-  expect(speak).not.toHaveBeenCalled()
+  expect(speak).toHaveBeenCalledTimes(2)
+  expect(tick).toHaveBeenCalledTimes(6)
   expect(guide).not.toHaveBeenCalled()
   stop()
 })

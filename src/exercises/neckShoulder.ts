@@ -24,7 +24,7 @@ export const neckShoulder = {
   duration: score.durationSeconds,
   activeSeconds: score.activeSeconds,
   preparation: score.prepSeconds,
-  preparationCue: null,
+  preparationCue: '请坐稳，双手放在大腿上。',
   description: '优雅 · 舒展',
   music: '施特劳斯 · 蓝色多瑙河',
   instructions:

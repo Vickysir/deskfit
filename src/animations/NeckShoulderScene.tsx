@@ -1,3 +1,4 @@
+import { MovementPanel } from '../components/MovementPanel'
 import { useReducedMotion } from 'motion/react'
 import { neckShoulder } from '../exercises/neckShoulder'
 import { neckShoulderFlow } from '../engine/neckShoulderFlow'
@@ -112,12 +113,18 @@ export function NeckShoulderScene({
       )
   }
   return (
-    <section className="mt-3 text-center">
+    <MovementPanel
+      course={neckShoulder}
+      elapsed={elapsed}
+      countdown={countdown}
+      index={stage.index}
+      heading={heading}
+    >
       <svg
         role="img"
         aria-label={'镜像坐姿 · ' + insetTitle}
         viewBox="0 0 340 330"
-        className="mx-auto h-[min(40dvh,360px)] w-full rounded-feature bg-surface text-neck"
+        className="mx-auto h-[clamp(150px,36dvh,340px)] [@media(max-height:680px)]:h-[28dvh] w-full text-neck"
       >
         <path d="M65 310H275" stroke="#455268" />
         <rect
@@ -217,54 +224,16 @@ export function NeckShoulderScene({
           镜像跟练 · 双手保持在大腿上
         </text>
       </svg>
-      <h1 className="mt-2 text-heading font-bold text-neck" aria-live="polite">
-        {heading}
-        {countdown > 0 ? ' ' + countdown : ''}
-      </h1>
-      <p className="text-support">
+      <p className="text-title font-bold">
         {countdown ? '双脚着地，双手放在大腿上' : cue}
       </p>
-      <p className="min-h-5 text-support text-neck">
-        {!countdown && preview ? '下一步 · ' + preview : ''}
+      <p className="mt-1 min-h-5 text-support text-secondary">
+        {countdown
+          ? '准备进入 · ' + stage.title
+          : preview
+            ? '下一步 · ' + preview
+            : ''}
       </p>
-      <div
-        role="progressbar"
-        aria-label="训练进度"
-        aria-valuemin={0}
-        aria-valuemax={neckShoulder.duration}
-        aria-valuenow={elapsed / 1000}
-        className="mt-1 flex gap-1"
-      >
-        {neckShoulder.stages.map(({ start, end }) => (
-          <div
-            key={start}
-            className="h-1.5 overflow-hidden rounded-pill bg-border"
-            style={{ flex: end - start }}
-          >
-            <div
-              className="h-full bg-neck"
-              style={{
-                width:
-                  100 *
-                    Math.min(
-                      1,
-                      Math.max(0, (elapsed / 1000 - start) / (end - start)),
-                    ) +
-                  '%',
-              }}
-            />
-          </div>
-        ))}
-      </div>
-      <div className="mt-1 flex justify-between text-caption text-secondary tabular-nums">
-        <span>
-          {stage.index + 1} / {neckShoulder.stages.length}
-        </span>
-        <span>
-          剩余 {Math.max(1, Math.round(neckShoulder.duration - elapsed / 1000))}{' '}
-          秒
-        </span>
-      </div>
-    </section>
+    </MovementPanel>
   )
 }
