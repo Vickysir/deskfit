@@ -76,7 +76,7 @@ export function MusicControls({ course }: { course: Course }) {
           >
             Mutopia
           </a>{' '}
-          · DeskFit 缩编 · TimGM6mb
+          · DeskFit 缩编 · Upright Piano KW
         </p>
       ) : (
         <p className="text-caption text-secondary">
