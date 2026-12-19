@@ -1,0 +1,68 @@
+{
+  "durationSeconds": 67.368,
+  "activeSeconds": 64,
+  "prepSeconds": 3,
+  "bpm": 90,
+  "beatsPerBar": 3,
+  "previewSeconds": 2,
+  "stages": [
+    {
+      "start": 0,
+      "end": 8,
+      "mode": "bothShoulderRoll",
+      "cycleSeconds": 4
+    },
+    {
+      "start": 8,
+      "end": 16,
+      "mode": "alternateShoulderRoll",
+      "cycleSeconds": 4,
+      "first": "left"
+    },
+    {
+      "start": 16,
+      "end": 32,
+      "mode": "scapularGlide",
+      "cycleSeconds": 4,
+      "phases": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "start": 32,
+      "end": 40,
+      "mode": "chinTuck",
+      "cycleSeconds": 4,
+      "phases": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "start": 40,
+      "end": 56,
+      "mode": "neckSideBend",
+      "cycleSeconds": 8,
+      "first": "left",
+      "phases": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "start": 56,
+      "end": 64,
+      "mode": "bothShoulderRoll",
+      "cycleSeconds": 8
+    },
+    {
+      "start": 64,
+      "end": 67.368,
+      "mode": "neutral"
+    }
+  ]
+}
