@@ -1,0 +1,68 @@
+{
+  "durationSeconds": 80,
+  "prepSeconds": 3,
+  "bpm": 120,
+  "beatsPerBar": 2,
+  "cycleSeconds": 4,
+  "phaseTargets": [
+    {
+      "seconds": 1,
+      "pose": "toeUp"
+    },
+    {
+      "seconds": 1,
+      "pose": "neutral"
+    },
+    {
+      "seconds": 1,
+      "pose": "heelUp"
+    },
+    {
+      "seconds": 1,
+      "pose": "neutral"
+    }
+  ],
+  "stages": [
+    {
+      "start": 0,
+      "end": 8,
+      "mode": "both"
+    },
+    {
+      "start": 8,
+      "end": 24,
+      "mode": "single",
+      "switchAt": 16
+    },
+    {
+      "start": 24,
+      "end": 40,
+      "mode": "alternate",
+      "switchEverySeconds": 4,
+      "first": "left"
+    },
+    {
+      "start": 40,
+      "end": 48,
+      "mode": "both"
+    },
+    {
+      "start": 48,
+      "end": 72,
+      "mode": "offset",
+      "leftActive": [
+        48,
+        70
+      ],
+      "rightActive": [
+        50,
+        72
+      ]
+    },
+    {
+      "start": 72,
+      "end": 80,
+      "mode": "both"
+    }
+  ]
+}
