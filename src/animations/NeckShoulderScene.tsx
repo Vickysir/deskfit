@@ -120,6 +120,9 @@ export function NeckShoulderScene({
       index={stage.index}
       heading={heading}
     >
+      <p className="my-1 text-support text-secondary">
+        镜像跟练 · 双手保持在大腿上
+      </p>
       <svg
         role="img"
         aria-label={'镜像坐姿 · ' + insetTitle}
@@ -220,11 +223,8 @@ export function NeckShoulderScene({
           </text>
           {inset}
         </g>
-        <text x="170" y="325" textAnchor="middle" fontSize="10" fill="#9baac0">
-          镜像跟练 · 双手保持在大腿上
-        </text>
       </svg>
-      <p className="text-title font-bold">
+      <p className="text-title font-bold max-[360px]:text-base">
         {countdown ? '双脚着地，双手放在大腿上' : cue}
       </p>
       <p className="mt-1 min-h-5 text-support text-secondary">
