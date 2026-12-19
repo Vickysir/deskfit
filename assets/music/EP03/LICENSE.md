@@ -20,3 +20,7 @@ Johann Strauss II，《An der schönen blauen Donau》，Op. 314。使用钢琴�
 | deskfit-blue-danube.mid | `f7728d7d26deeb7268bfd53939b869bfe3446e043fbfd4cb425f93886c40f76a` |
 | deskfit-blue-danube.mp3 | `fd3b74d8cd935a0ab3bf697abfa529a4771b507732e2f840977b5aac6ff686d5` |
 | [prototype-v4.html](../../../docs/references/EP03/prototype-v4.html) | `399e9d6bb78980bd932e0b720a0537b557108b2be13ea70c425059d14de9c947` |
+
+## DeskFit 改编与共享范围
+
+经产品负责人确认，DeskFit 将 EP03 的 90 BPM 改编 MIDI、渲染录音及其与动作画面同步的视听内容（含 V4 原型中的相应内容）按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 公开共享。本声明不更改通用播放器代码或其他课程的许可。
