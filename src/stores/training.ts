@@ -1,3 +1,4 @@
+import type { Course } from '../exercises/courses'
 import { create } from 'zustand'
 import { Training } from '../engine/training'
 import { countdownTick, guide, speak, silence, unlock } from '../engine/audio'
@@ -9,14 +10,14 @@ import { loadMusic, stopMusic, syncMusic } from '../engine/music'
 let audio: AudioContext | undefined
 
 const restored = restoreSession()
-let session = restored ? new Training(restored) : undefined
+let session = restored ? new Training(restored, restored.course) : undefined
 let timer: number | undefined
 let lastCheckpoint = -1
 
 function view() {
   if (!session) return null
   const { status, stage, elapsed, countdown, active } = session
-  return { status, stage, elapsed, countdown, active }
+  return { course: session.course, status, stage, elapsed, countdown, active }
 }
 
 export const useTraining = create(() => ({
@@ -57,20 +58,21 @@ function update() {
   clearTimeout(timer)
   if (!session) return
   applyMusic()
-  const { status, elapsed, sessionId, stage, active } = session
+  const { course, status, elapsed, sessionId, stage, active } = session
   const previous = useTraining.getState().player
   let storageWarning = useTraining.getState().storageWarning
   if (status === 'completed') {
     const saved = recordCompletion({
       sessionId,
-      courseId: eyeRest.id,
-      version: eyeRest.version,
+      courseId: course.id,
+      version: course.version,
       completedAt: new Date().toISOString(),
-      activeSeconds: eyeRest.duration,
+      activeSeconds: course.duration,
     })
     persistSession(session, true)
     storageWarning = !saved
-    guide(eyeRest.finish, eyeRest.stages.length + 1, audioWarning)
+    if (course === eyeRest)
+      guide(course.finish, course.stages.length + 1, audioWarning)
   } else {
     const second = Math.floor(elapsed / 1000)
     if (!active || second !== lastCheckpoint) {
@@ -87,33 +89,38 @@ function update() {
         countdownTick(audioWarning)
       }
       if (
+        'scene' in stage &&
         status === 'playing' &&
         (previous?.status !== 'playing' || previous.stage !== stage)
       ) {
         guide(stage.cue, eyeRest.stages.indexOf(stage) + 1, audioWarning)
       }
-      timer = window.setTimeout(() => {
-        session?.tick(performance.now())
-        update()
-      }, 100)
+      timer = window.setTimeout(
+        () => {
+          session?.tick(performance.now())
+          update()
+        },
+        course === eyeRest ? 100 : 20,
+      )
     }
   }
   useTraining.setState({ player: view(), storageWarning })
 }
 
-export function start() {
-  session ??= new Training()
+export function start(course: Course = session?.course ?? eyeRest) {
+  session ??= new Training(undefined, course)
+  if (session.course !== course) return
   if (session.active || session.status === 'completed') return
   useTraining.setState({ audioWarning: false })
   audio = unlock(interrupt, audioWarning)
   useTraining.setState({ musicFailed: !audio })
   const current = session
   if (audio)
-    void loadMusic(audio).catch(() => {
+    void loadMusic(audio, course.track).catch(() => {
       if (current === session) useTraining.setState({ musicFailed: true })
     })
   session.start(performance.now())
-  speak(eyeRest.preparationCue, audioWarning)
+  speak(course.preparationCue, audioWarning)
   lastCheckpoint = -1
   update()
 }

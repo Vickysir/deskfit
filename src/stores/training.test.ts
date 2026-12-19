@@ -1,3 +1,4 @@
+import { anklePump } from '../exercises/anklePump'
 import { expect, it, vi, afterEach, beforeEach } from 'vitest'
 import {
   useTraining,
@@ -85,4 +86,24 @@ it('checkpoints on pagehide and never resumes or records on its own', () => {
   expect(restoreSession()).toBeUndefined()
   expect(readStats()?.count).toBe(0)
   stop()
+})
+
+it('restores EP02 in the stagger, completes without audio and counts both courses', () => {
+  start(anklePump)
+  vi.advanceTimersByTime(54000)
+  pause(true)
+  expect(restoreSession()).toMatchObject({ course: anklePump, elapsed: 51000 })
+  vi.advanceTimersByTime(30000)
+  start()
+  vi.advanceTimersByTime(3000)
+  expect(useTraining.getState().player?.elapsed).toBe(51000)
+  vi.advanceTimersByTime(28980)
+  expect(readStats()?.count).toBe(0)
+  vi.advanceTimersByTime(20)
+  expect(restoreSession()).toBeUndefined()
+  expect(readStats()?.totalMinutes).toBe(80 / 60)
+  exit()
+  start()
+  vi.advanceTimersByTime(63000)
+  expect(readStats()).toMatchObject({ count: 2, totalMinutes: 140 / 60 })
 })

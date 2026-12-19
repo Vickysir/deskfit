@@ -1,4 +1,4 @@
-import { eyeRest } from '../exercises/eyeRest'
+import { courses } from '../exercises/courses'
 
 export interface Completion {
   sessionId: string
@@ -16,9 +16,12 @@ function isComplete(value: unknown): value is Completion {
   return (
     typeof record.sessionId === 'string' &&
     !!record.sessionId.trim() &&
-    record.courseId === eyeRest.id &&
-    record.version === eyeRest.version &&
-    record.activeSeconds === eyeRest.duration &&
+    courses.some(
+      (c) =>
+        record.courseId === c.id &&
+        record.version === c.version &&
+        record.activeSeconds === c.duration,
+    ) &&
     typeof record.completedAt === 'string' &&
     Number.isFinite(Date.parse(record.completedAt)) &&
     new Date(record.completedAt).toISOString() === record.completedAt

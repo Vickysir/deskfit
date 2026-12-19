@@ -49,7 +49,7 @@ export function TrainingStats() {
                   : 'text-title text-primary'
               }
             >
-              {value ?? '—'}
+              {value === undefined ? '—' : Number(value.toFixed(1))}
             </strong>
             {unit}
           </dd>

@@ -1,7 +1,7 @@
 import { useTraining, changeMusic } from '../stores/training'
-import { eyeRest } from '../exercises/eyeRest'
+import type { Course } from '../exercises/courses'
 
-export function MusicControls() {
+export function MusicControls({ course }: { course: Course }) {
   const { musicEnabled, volume, musicFailed } = useTraining()
   return (
     <div className="mb-5 text-support">
@@ -25,7 +25,7 @@ export function MusicControls() {
             >
               <span className="size-4 rounded-full bg-background" />
             </span>
-            {musicEnabled ? eyeRest.music : '音乐已关闭'}
+            {musicEnabled ? course.music : '音乐已关闭'}
           </button>
           <input
             type="range"
@@ -41,26 +41,41 @@ export function MusicControls() {
           />
         </div>
       )}
-      <p className="text-caption text-secondary">
-        <a
-          href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100301"
-          target="_blank"
-          rel="noreferrer"
-          className="underline"
-        >
-          Kevin MacLeod
-        </a>{' '}
-        ·{' '}
-        <a
-          href="https://creativecommons.org/licenses/by/4.0/"
-          target="_blank"
-          rel="noreferrer"
-          className="underline"
-        >
-          CC BY 4.0
-        </a>{' '}
-        · 节选及淡化
-      </p>
+      {course.id === 'EP02' ? (
+        <p className="text-caption text-secondary">
+          莫扎特 K.331 ·{' '}
+          <a
+            className="underline"
+            href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=108"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Mutopia
+          </a>{' '}
+          · DeskFit 缩编 · TimGM6mb
+        </p>
+      ) : (
+        <p className="text-caption text-secondary">
+          <a
+            href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100301"
+            target="_blank"
+            rel="noreferrer"
+            className="underline"
+          >
+            Kevin MacLeod
+          </a>{' '}
+          ·{' '}
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noreferrer"
+            className="underline"
+          >
+            CC BY 4.0
+          </a>{' '}
+          · 节选及淡化
+        </p>
+      )}
     </div>
   )
 }

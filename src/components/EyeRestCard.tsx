@@ -70,7 +70,7 @@ export function EyeRestCard() {
         <form method="dialog">
           <button
             type="button"
-            onClick={start}
+            onClick={() => start()}
             className="min-h-11 w-full cursor-pointer rounded-pill bg-brand font-bold text-background"
           >
             开始准备

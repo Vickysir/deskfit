@@ -1,4 +1,5 @@
 import { eyeRest } from '../exercises/eyeRest'
+import type { Course } from '../exercises/courses'
 
 type Status =
   | 'ready'
@@ -21,7 +22,9 @@ export class Training {
   private offset = 0
   readonly sessionId: string
 
-  constructor(snapshot?: Snapshot) {
+  readonly course: Course
+  constructor(snapshot?: Snapshot, course: Course = eyeRest) {
+    this.course = course
     this.sessionId =
       snapshot?.sessionId ??
       crypto.randomUUID?.() ??
@@ -36,10 +39,11 @@ export class Training {
     return this.status === 'playing' || this.status === 'countdown'
   }
   get stage() {
-    return eyeRest.stages.reduce(
+    const stages: Course['stages'][number][] = this.course.stages
+    return stages.reduce(
       (current, stage) =>
         stage.start * 1000 <= this.elapsed ? stage : current,
-      eyeRest.stages[0]!,
+      this.course.stages[0]!,
     )
   }
 
@@ -51,7 +55,7 @@ export class Training {
     )
       return
     this.offset = this.elapsed
-    this.countdown = eyeRest.preparation
+    this.countdown = this.course.preparation
     this.startAt = now + this.countdown * 1000
     this.status = 'countdown'
   }
@@ -60,7 +64,7 @@ export class Training {
     if (!this.active) return
     this.countdown = Math.max(0, Math.ceil((this.startAt - now) / 1000))
     if (this.countdown) return
-    const end = eyeRest.duration * 1000
+    const end = this.course.duration * 1000
     this.elapsed = Math.min(end, this.offset + now - this.startAt)
     this.status = this.elapsed >= end ? 'completed' : 'playing'
   }

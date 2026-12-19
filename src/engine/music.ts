@@ -1,11 +1,24 @@
-import track from '../assets/canon.m4a?url'
+import { eyeRest } from '../exercises/eyeRest'
 
+let selected: string | undefined
 let buffer: AudioBuffer | undefined
 let loading: Promise<void> | undefined
 let playback:
-  { source: AudioBufferSourceNode; gain: GainNode; origin: number } | undefined
+  | {
+      source: AudioBufferSourceNode
+      gain: GainNode
+      origin: number
+      volume: number
+    }
+  | undefined
 
-export function loadMusic(audio: AudioContext) {
+export function loadMusic(audio: AudioContext, track = eyeRest.track) {
+  if (track !== selected) {
+    stopMusic()
+    selected = track
+    buffer = undefined
+    loading = undefined
+  }
   if (!loading) {
     loading = fetch(track)
       .then((response) => {
@@ -14,10 +27,10 @@ export function loadMusic(audio: AudioContext) {
       })
       .then((data) => audio.decodeAudioData(data))
       .then((decoded) => {
-        buffer = decoded
+        if (selected === track) buffer = decoded
       })
       .catch((error) => {
-        loading = undefined
+        if (selected === track) loading = undefined
         throw error
       })
   }
@@ -55,7 +68,9 @@ export function syncMusic(
     gain.gain.value = 0
     source.connect(gain).connect(audio.destination)
     source.start(0, seconds)
-    playback = { source, gain, origin }
+    playback = { source, gain, origin, volume: 0 }
   }
+  if (playback.volume === volume) return
+  playback.volume = volume
   playback.gain.gain.setTargetAtTime(volume, audio.currentTime, 0.04)
 }

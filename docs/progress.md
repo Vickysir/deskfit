@@ -70,3 +70,9 @@
 负责人确认已关联 GitHub 后，重跑 [prod-v1.0.1 失败任务](https://github.com/Vickysir/deskfit/actions/runs/50432247899)成功，未改动标签。[正式站点](https://deskfit-jet.vercel.app/) 对应提交 8a9ca313b8077746146923cf5e215cb00c92b9fa，与 test-v1.0.1-rc.1 一致。[Vercel 部署](https://vercel.com/vickysirs-projects/deskfit/LjpxLZVQowqNgA5LGAX8smmRCRuD) dpl_LjpxLZVQowqNgA5LGAX8smmRCRuD 状态 READY，首次成功，无上一生产部署。
 
 Chrome 访问返回 200，已查看 390×844 与 1440×900 首页截图，浏览器图标与 PWA icon-192.png 逐字节一致。新会话断网刷新后完成 EP01 全程 60 秒，完成页及再次刷新后均显示今日 1 次、今日与累计各 1 分钟。手机真机音频及已安装 PWA 仍待复测，课程科学性与安全专业审核、音乐版权与署名终审待完成。
+
+### 2026-12-19 EP02 本地开发
+
+素材及产品方分发确认已推送至 main（d120662、9be06ba），见[许可记录](../assets/music/EP02/LICENSE.md)。保留 V4 HTML 及原始 MIDI、缩编 MIDI、MP3，生产构建中的 MP3 与交付文件逐字节一致。未更改线上版本。
+
+新增课程入口、六段 SVG 跟练、左右脚独立提示、提前两秒切换提示和按课程恢复。通过 Lint、格式、类型、16 项测试及构建。Chrome 断网完成 80 秒训练，验证暂停刷新恢复、配乐开关、完成一次计次、返回 EP01 切换为 60 秒音轨。另以第 51 秒快照恢复，音轨从约 51.002 秒开始。拦截 MP3 请求时仍能跟练。查看 320×568、390×844、1440×900 截图，调整右脚文字配色与短屏操作区。真机听感、系统中断、已安装 PWA 升级和专业安全审核待验收。

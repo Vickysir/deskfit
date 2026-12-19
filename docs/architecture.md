@@ -38,3 +38,7 @@ src/animations/EyeScene.tsx 按阶段配置与有效毫秒数绘制 SVG。通过
 visibilitychange/pagehide/音频状态异常时暂停并持久化；锁屏、来电、蓝牙断开仅尽力检测，H5 无可靠全量系统事件。返回不自动播放；刷新恢复暂停快照，网络断开已加载课程可继续。不要因正常静音误判中断。音频失败提供无音乐模式；无语音时提前告知远眺阶段需其他可感知提示。
 localStorage 保存版本化 session 快照及完成记录（sessionId/courseId/version/completedAt/activeSeconds），按本地日期计算统计；处理损坏、禁用和容量异常。不得伪造记录。
 测试：状态转换、阶段边界、暂停恢复、重复完成、刷新、后台、音频失败、iOS Safari/Android Chrome/桌面真机；部署 GitHub Pages 时验证 base path。
+
+## EP02 多课程适配
+
+课程配置集中在 src/exercises，Training 接收课程并按有效毫秒数选择阶段。EP01 保留 100ms 采样，EP02 每 20ms 请求一次更新，实际进度仍按单调时钟计算。src/engine/choreography.ts 读取验收编排，依左右脚各自起点计算姿态，SVG 不启动单独的训练时钟。恢复时按课程重新准备，保留原有效时间。快照按课程和版本隔离，保留 EP01 旧键。统计按完成记录的有效秒数求和，展示分钟时最多保留一位小数。仍不支持多标签并行训练。

@@ -1,4 +1,7 @@
+import track from '../assets/canon.m4a?url'
 export const eyeRest = {
+  track,
+  label: 'EP.01 · EYE REST',
   id: 'EP01',
   version: 1,
   title: '眼部休息',
