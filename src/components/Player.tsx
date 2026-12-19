@@ -1,3 +1,4 @@
+import { MovementPanel } from './MovementPanel'
 import { NeckShoulderScene } from '../animations/NeckShoulderScene'
 import { AnklePumpScene } from '../animations/AnklePumpScene'
 import { exit, pause, start, useTraining } from '../stores/training'
@@ -12,10 +13,10 @@ export function Player() {
   const { course, status, stage, elapsed, active, countdown } = player
   const theme =
     'tag' in course
-      ? '[--color-eye:var(--color-neck)] [--color-eye-surface:var(--color-neck-surface)] [--color-brand:var(--color-neck)]'
+      ? '[--color-eye:var(--color-neck)] [--color-eye-surface:var(--color-neck-surface)]'
       : 'scene' in stage
         ? ''
-        : '[--color-eye:#c8f65b] [--color-eye-surface:#293320]'
+        : '[--color-eye:var(--color-brand)] [--color-eye-surface:var(--color-ankle-surface)]'
   const done = status === 'completed'
   if (done)
     return (
@@ -23,7 +24,7 @@ export function Player() {
         <p className="text-eye">{course.label}</p>
         <section className="mt-6 rounded-feature bg-eye-surface px-4 py-8 text-center">
           <svg
-            className="mx-auto mb-5 size-20 text-brand"
+            className="mx-auto mb-5 size-20 text-eye"
             viewBox="0 0 80 80"
             fill="none"
             stroke="currentColor"
@@ -58,7 +59,6 @@ export function Player() {
         </button>
       </PageContainer>
     )
-  const remaining = Math.ceil(course.duration - elapsed / 1000)
   const labels = {
     countdown: '准备',
     playing: stage.title,
@@ -77,32 +77,23 @@ export function Player() {
         <span className="text-support text-secondary">{course.title}</span>
       </header>
       {'scene' in stage ? (
-        <>
-          <progress
-            className="mt-5 block h-1 w-full appearance-none overflow-hidden rounded-pill bg-surface [&::-moz-progress-bar]:bg-brand [&::-webkit-progress-bar]:bg-surface [&::-webkit-progress-value]:bg-brand"
-            aria-label="训练进度"
-            value={elapsed}
-            max={course.duration * 1000}
-          />
-          <section className="mt-5 mb-2 rounded-feature bg-eye-surface px-4 py-6 text-center [@media(max-height:680px)]:mt-3 [@media(max-height:680px)]:py-3">
-            <h1 className="text-heading font-bold" aria-live="polite">
-              {labels[status]}
-            </h1>
+        <MovementPanel
+          course={course}
+          elapsed={elapsed}
+          countdown={status === 'countdown' ? countdown : 0}
+          heading={labels[status]}
+          index={course.stages.findIndex((item) => item.start === stage.start)}
+        >
+          <div className="flex items-center justify-center h-[calc(clamp(150px,36dvh,340px)+2rem)] [@media(max-height:680px)]:h-[28dvh]">
             <EyeScene scene={stage.scene} elapsed={elapsed} />
-            <p className="mb-4 text-5xl font-bold tabular-nums text-eye">
-              {status === 'countdown' ? countdown : remaining}
-              <span className="ml-2 text-base font-normal">秒</span>
-            </p>
-            <p>
-              {status === 'playing' ? stage.cue : '接下来 · ' + stage.title}
-            </p>
-            {!active && (
-              <p className="mt-3 text-support text-secondary">
-                继续后将重新准备 {course.preparation} 秒
-              </p>
-            )}
-          </section>
-        </>
+          </div>
+          <p className="text-title font-bold max-[360px]:text-base">
+            {status === 'playing' ? stage.cue : '接下来 · ' + stage.title}
+          </p>
+          <p className="mt-1 min-h-5 text-support text-secondary">
+            {!active && `继续后将重新准备 ${course.preparation} 秒`}
+          </p>
+        </MovementPanel>
       ) : 'flow' in stage ? (
         <NeckShoulderScene
           elapsed={elapsed}
@@ -129,13 +120,7 @@ export function Player() {
           无法保存进度，刷新后可能无法恢复。
         </p>
       )}
-      <div
-        className={
-          'scene' in stage
-            ? ''
-            : '[@media(max-height:680px)]:grid [@media(max-height:680px)]:grid-cols-2 gap-3 [@media(max-height:680px)]:[&>button]:mt-0'
-        }
-      >
+      <div className="gap-3 [@media(max-height:680px)]:grid [@media(max-height:680px)]:grid-cols-2 [@media(max-height:680px)]:[&>button]:mt-0">
         <button
           className="min-h-12 w-full cursor-pointer rounded-pill bg-brand font-bold text-background"
           onClick={active ? () => pause() : () => start()}

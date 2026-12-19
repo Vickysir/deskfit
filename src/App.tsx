@@ -18,7 +18,7 @@ export function App() {
       <TrainingStats />
       <EyeRestCard />
       <UpcomingCourses />
-      <footer className="mt-6 border-t border-border pt-6 text-center text-caption text-eye">
+      <footer className="mt-6 border-t border-border pt-6 text-center text-caption text-mint">
         <p>SCIENCE · CLASSICS · DELIGHT</p>
         <p className="mt-1 text-support text-secondary">
           让运动像听一首歌一样自然

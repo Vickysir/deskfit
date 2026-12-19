@@ -9,7 +9,7 @@ export function EyeRestCard() {
       aria-labelledby="eye-title"
       className="mt-4 rounded-feature bg-eye-surface p-4"
     >
-      <div className="flex items-center justify-between text-caption text-eye">
+      <div className="flex items-center justify-between text-caption text-mint">
         <span>EP.01 · EYE REST</span>
         <span className="text-support text-secondary">
           {eyeRest.duration / 60} MIN
@@ -26,20 +26,24 @@ export function EyeRestCard() {
             {eyeRest.music}
           </p>
         </div>
-        <div className="grid w-[30%] max-w-25 aspect-square shrink-0 place-items-center text-eye">
+        <div className="grid w-[30%] max-w-25 aspect-square shrink-0 place-items-center">
           <svg
-            viewBox="0 0 24 24"
+            viewBox="-50 -50 100 100"
+            className="w-full text-eye"
             aria-hidden="true"
-            width="32"
-            height="32"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
           >
-            <path d="M2 12Q12 -2 22 12Q12 26 2 12Z" />
-            <circle cx="12" cy="12" r="3" />
+            <circle r="49" fill="currentColor" opacity=".06" />
+            <circle
+              r="40"
+              fill="none"
+              stroke="currentColor"
+              strokeOpacity=".25"
+              strokeDasharray="3 5"
+            />
+            <path d="M-44 0 Q0 -43 44 0 Q0 43 -44 0" fill="#bce9df" />
+            <circle r="21" fill="#429c92" />
+            <circle r="12" fill="#152d2b" />
+            <circle cx="7" cy="-8" r="5" fill="#fff" />
           </svg>
         </div>
       </div>

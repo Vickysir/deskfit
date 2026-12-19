@@ -51,7 +51,7 @@ export function EyeScene({
     <svg
       aria-hidden="true"
       viewBox="0 0 240 156"
-      className="mx-auto my-4 w-full max-w-60 [@media(max-height:680px)]:my-1 [@media(max-height:680px)]:max-h-20"
+      className="max-h-full w-full max-w-[290px]"
     >
       {scene === 'window' ? (
         <WindowView />

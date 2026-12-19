@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
-import type { anklePump } from '../exercises/anklePump'
-import type { neckShoulder } from '../exercises/neckShoulder'
+import type { Course } from '../exercises/courses'
 
 export function MovementPanel({
   course,
@@ -10,7 +9,7 @@ export function MovementPanel({
   heading,
   children,
 }: {
-  course: typeof anklePump | typeof neckShoulder
+  course: Course
   elapsed: number
   countdown: number
   index: number
@@ -28,34 +27,32 @@ export function MovementPanel({
         aria-valuemin={0}
         aria-valuemax={course.duration}
       >
-        {course.stages.map(({ start, end }) => (
-          <div
-            key={start}
-            className="h-1 overflow-hidden rounded-pill bg-border"
-            style={{ flex: end - start }}
-          >
+        {course.stages.map(({ start }, i) => {
+          const end = course.stages[i + 1]?.start ?? course.duration
+          return (
             <div
-              className="h-full bg-brand"
-              style={{
-                width:
-                  100 *
-                    Math.min(
-                      1,
-                      Math.max(0, (seconds - start) / (end - start)),
-                    ) +
-                  '%',
-              }}
-            />
-          </div>
-        ))}
+              key={start}
+              className="h-1 overflow-hidden rounded-pill bg-border"
+              style={{ flex: end - start }}
+            >
+              <div
+                className="h-full bg-eye"
+                style={{
+                  width:
+                    100 *
+                      Math.min(
+                        1,
+                        Math.max(0, (seconds - start) / (end - start)),
+                      ) +
+                    '%',
+                }}
+              />
+            </div>
+          )
+        })}
       </div>
-      <section
-        className={
-          'mt-4 mb-2 rounded-feature px-3 py-3 text-center ' +
-          (course.id === 'EP03' ? 'bg-neck-surface' : 'bg-ankle-surface')
-        }
-      >
-        <div className="flex items-center justify-between text-brand">
+      <section className="mt-4 mb-2 rounded-feature bg-eye-surface p-3 text-center">
+        <div className="flex items-center justify-between text-eye">
           <h1 className="font-bold" aria-live="polite">
             {index + 1} / {course.stages.length} · {heading}
           </h1>

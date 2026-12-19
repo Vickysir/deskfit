@@ -41,7 +41,10 @@ export function UpcomingCourses() {
         <MovementCard course={neckShoulder} />
         {upcoming.map(({ title, color, icon }) => (
           <li key={title} className="rounded-card bg-surface p-3">
-            <div className="mb-2 flex justify-between" aria-hidden="true">
+            <div
+              className="mb-2 flex items-center justify-between"
+              aria-hidden="true"
+            >
               <svg
                 className={color}
                 width="32"
@@ -56,13 +59,13 @@ export function UpcomingCourses() {
                 <g transform="translate(12 12)">{icon}</g>
               </svg>
               <svg
-                width="32"
-                height="32"
+                width="21"
+                height="21"
                 viewBox="0 0 24 24"
                 fill="none"
                 className="text-secondary"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
@@ -86,28 +89,19 @@ function MovementCard({
 }) {
   const neck = course === neckShoulder
   const id = course.id + '-instructions'
-  const accent = neck ? 'text-neck' : 'text-brand'
   const dialog = useRef<HTMLDialogElement>(null)
   return (
-    <li
-      className={
-        'rounded-card ' + (neck ? 'bg-neck-surface' : 'bg-ankle-surface')
-      }
-    >
+    <li className="rounded-card bg-surface">
       <button
         className="flex h-full w-full cursor-pointer flex-col items-start gap-1 rounded-card p-3 text-left"
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
       >
-        <span
-          className={
-            'flex w-full items-center justify-between text-caption ' + accent
-          }
-        >
+        <span className="flex w-full items-center justify-between text-caption text-secondary">
           {neck ? (
             <span
               aria-hidden="true"
-              className="size-8 bg-current"
+              className="size-8 bg-current text-neck"
               style={{
                 maskImage: 'url("' + shoulderIcon + '")',
                 maskSize: 'contain',
@@ -119,7 +113,7 @@ function MovementCard({
           {neck ? 'EP.03' : 'EP.02'}
         </span>
         <span className="font-bold">{course.title}</span>
-        <span className={'text-caption ' + accent}>
+        <span className="text-caption text-secondary">
           {course.description} · {Math.round(course.duration)} 秒
         </span>
         <span className="text-caption text-secondary">{course.music}</span>
